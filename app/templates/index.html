@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Từ Điển Anh - Việt với Radix Trie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+    <div id="action-toast" class="action-toast" aria-live="polite"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Từ Điển Anh - Việt<br />với Radix Trie</h1>
+            <p class="subtitle">
+                Hỗ trợ đầy đủ thao tác thêm, xóa, tra nghĩa bằng chỉ mục Radix Trie.
+                Cây sẽ được minh họa trực quan và highlight theo từng thao tác.
+            </p>
+        </section>
+
+        <section class="layout-grid">
+            <article class="panel actions-panel">
+                <h2>Chức Năng Chính</h2>
+                <div class="action-grid">
+                    <section class="action-card add-card">
+                        <h3>Thêm Mục Từ</h3>
+                        <form id="add-form" class="form">
+                            <label for="add-word">Từ tiếng Anh</label>
+                            <input id="add-word" type="text" placeholder="Ví dụ: butterfly" required />
+                            <label for="add-meaning">Giải nghĩa tiếng Việt</label>
+                            <textarea id="add-meaning" rows="3" placeholder="Ví dụ: con bướm" required></textarea>
+                            <button type="submit">Thêm Vào Từ Điển</button>
+                        </form>
+                    </section>
+
+                    <section class="action-card search-card">
+                        <h3>Tra Nghĩa</h3>
+                        <form id="search-form" class="form large-inline-form">
+                            <input id="search-word" type="text" placeholder="Nhập từ cần tra" required />
+                            <button type="submit" class="ghost">Tra Cứu</button>
+                        </form>
+                    </section>
+
+                    <section class="action-card delete-card">
+                        <h3>Xóa Mục Từ</h3>
+                        <form id="delete-form" class="form large-inline-form">
+                            <input id="delete-word" type="text" placeholder="Nhập từ cần xóa" required />
+                            <button type="submit" class="danger">Xóa Từ</button>
+                        </form>
+                    </section>
+                </div>
+            </article>
+
+            <article id="result-panel" class="panel result-panel">
+                <h2>Kết Quả Tra Cứu</h2>
+                <div id="search-result" class="search-result empty">Chưa có kết quả tra cứu.</div>
+                <div id="message" class="message">Sẵn sàng thao tác với Radix Trie.</div>
+            </article>
+
+            <article class="panel entries-panel">
+                <h2>Danh Sách Mục Từ</h2>
+                <details class="entries-box">
+                    <summary>
+                        <span>Hiển thị danh sách mục từ</span>
+                        <strong id="entry-count">0</strong>
+                    </summary>
+                    <ul id="entries-list" class="entries-list">
+                        <li class="empty">Chưa có dữ liệu.</li>
+                    </ul>
+                </details>
+            </article>
+
+            <article id="tree-panel" class="panel tree-panel">
+                <div class="tree-header">
+                    <h2>Cây Radix Trie Trực Quan</h2>
+                    <span id="tree-action-badge" class="tree-action-badge">Đang chờ thao tác</span>
+                </div>
+                <p class="mini">Mỗi node biểu diễn một đoạn nhãn trong compressed trie. Hệ thống sẽ highlight đường đi và node thay đổi theo thao tác thêm/xóa/tìm.</p>
+                <div class="tree-showcase">
+                    <div id="tree-visual" class="tree-visual">
+                        <div id="tree-canvas" class="tree-canvas"></div>
+                    </div>
+                    <aside class="tree-outline-wrap">
+                        <h3>Cấu Trúc Cây (Dạng Cổ Điển)</h3>
+                        <div id="tree-outline" class="tree-outline"></div>
+                    </aside>
+                </div>
+
+                <div class="legend-row">
+                    <span><i class="dot dot-default"></i>Nút mặc định</span>
+                    <span><i class="dot dot-search"></i>Đường đi tra cứu</span>
+                    <span><i class="dot dot-add"></i>Đường đi thêm/cập nhật</span>
+                    <span><i class="dot dot-delete"></i>Đường đi xóa</span>
+                    <span><i class="dot dot-change"></i>Nút vừa thay đổi</span>
+                </div>
+
+                <details class="history-box">
+                    <summary>Xem nhật ký thay đổi</summary>
+                    <ul id="history-list" class="history-list">
+                        <li class="empty">Chưa có thao tác.</li>
+                    </ul>
+                </details>
+
+                <details class="json-box">
+                    <summary>Xem JSON snapshot</summary>
+                    <pre id="tree-state" class="tree-state">Loading...</pre>
+                </details>
+            </article>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
